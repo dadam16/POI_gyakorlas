@@ -1,0 +1,35 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Town{
+  id Int @unique @default(autoincrement())
+  name String
+  population Int
+  area String
+}
+
+model Poi{
+  id Int @unique @default(autoincrement())
+  name String
+  latitude Float
+  longitude Float
+  type PoiType @relation(fields: [typeId],references: [id])
+  typeId Int
+}
+
+model PoiType{
+  id Int @unique @default(autoincrement())
+  type String
+  pois Poi[] 
+}
