@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, NotFoundException } from '@nestjs/common';
 import { PoisService } from './pois.service.js';
 import { CreatePoisDto } from './dto/create-pois.dto.js';
 import { UpdatePoisDto } from './dto/update-pois.dto.js';
@@ -18,8 +18,12 @@ export class PoisController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.poisService.findOne(+id);
+  async findOne(@Param('id') id: string) {
+    try {
+          return await this.poisService.findOne(+id);      
+        } catch (error) {
+          throw new NotFoundException("No town with this id")
+        }
   }
 
   @Patch(':id')

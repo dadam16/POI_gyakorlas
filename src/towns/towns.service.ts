@@ -2,20 +2,17 @@ import { Injectable } from '@nestjs/common';
 import { CreateTownDto } from './dto/create-town.dto.js';
 import { UpdateTownDto } from './dto/update-town.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { PoiType } from '../poi-type/entities/poi-type.entity.js';
 
 @Injectable()
 export class TownsService {
 
   constructor(private readonly db:PrismaService){}
 
-  getAllTown(){
-    return this.db.town.findMany()
-  }
-
-
-
   create(createTownDto: CreateTownDto) {
-    return 'This action adds a new town';
+    return this.db.town.create({
+      data:createTownDto
+    });
   }
 
   findAll() {
@@ -23,14 +20,29 @@ export class TownsService {
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} town`;
+    return this.db.town.findUniqueOrThrow({
+      where:{
+        id
+      },
+      include:{
+        pois:true
+      }
+        
+        
+      
+    });
   }
 
   update(id: number, updateTownDto: UpdateTownDto) {
-    return `This action updates a #${id} town`;
+    return this.db.town.update({
+      data:updateTownDto,
+      where:{id}
+    })
   }
 
   remove(id: number) {
-    return `This action removes a #${id} town`;
+    return this.db.town.delete({
+      where:{id}
+    });
   }
 }

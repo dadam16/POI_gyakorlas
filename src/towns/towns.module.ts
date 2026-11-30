@@ -4,7 +4,7 @@ import { TownsController } from './towns.controller.js';
 import { PrismaModule } from '../prisma/prisma.module.js';
 
 @Module({
-  imports:[PrismaModule],
+  imports: [PrismaModule],
   controllers: [TownsController],
   providers: [TownsService],
 })
